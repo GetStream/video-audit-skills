@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+; The audit script may talk to the model server on this machine and to nothing else.
+(deny network*)
+(allow network-outbound (remote ip "localhost:11434"))

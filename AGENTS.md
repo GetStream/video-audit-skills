@@ -4,7 +4,7 @@ This repository holds read-only audit skills for apps built on video calling and
 
 ## If you were asked to run an audit
 
-Pick the skill that matches the request and follow its folder's `AGENTS.md`. Audit the user's repository, never this one.
+Pick the skill that matches the request and follow its folder's `AGENTS.md`. Audit the user's repository, never this one. Do not run anything in `self-hosted/`: it holds a script for people who run a skill's checks on a model they host, and it is not part of any skill.
 
 | Skill | Use when |
 |---|---|
@@ -16,6 +16,7 @@ Every skill here follows the same rules: read, list and search files only, never
 ## If you are editing this repository
 
 - Skills stay markdown only: no scripts, no network access, no dependency on a CLI or another skill.
+- Code lives only under `self-hosted/`, outside `skills/`. A script there reads a skill's markdown at run time, uses nothing beyond its language's standard library, and makes no network call except to the model server its user names.
 - Every SDK, platform or vendor API a skill names must exist in the release the skill names, verified against that release's source or published documentation. No unreleased features.
 - When a skill's checks change, bump `metadata.version` in its `SKILL.md` and add an entry to `CHANGELOG.md`. When a skill is rechecked against a new SDK release, update its baseline field and its "SDK baseline" paragraph together.
 - ASCII only, one paragraph per line.

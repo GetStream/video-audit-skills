@@ -52,6 +52,8 @@ Run every check in every mode. In the "neither" mode (no supported video SDK fou
 
 **FAIL if** the route reads the identity, role or room from the request with no check against an authenticated session. `NEEDS-REVIEW` if the route is behind middleware you cannot see.
 
+**Clarification:** if the client sends no credential with its token request (no session cookie and no authorization header, only a user id or name in the query or body), the endpoint has nothing to authenticate the caller with. That is `FAIL` even when the endpoint's code is outside the repository. `NEEDS-REVIEW` is for a request that does carry a credential whose check you cannot see.
+
 | Vendor | Anchors |
 |---|---|
 | Any | the route that calls the token builder: `/token`, `/api/token`, `/session`, `/credentials`, `/join`; `req.query`, `req.body`, `searchParams.get(`, `request.args` feeding the builder |
@@ -127,6 +129,8 @@ Run every check in every mode. In the "neither" mode (no supported video SDK fou
 
 **Pass:** the app detects blocked playback and shows a control that resumes audio on a user gesture, or it uses the platform's default UI that does this (Vonage's default subscriber UI unless `audioBlockedDisplayMode: 'off'`; Stream's default `ParticipantView` UI). `N/A` for native mobile apps.
 
+**Clarification (Stream):** Stream's built-in `SpeakerLayout` and `PaginatedGridLayout` render participants with `DefaultParticipantViewUI`, the same default participant UI that shows the blocked-audio notice and calls `call.resumeAudio()`. An app that shows remote participants through one of these layouts without replacing its participant UI passes, exactly as with a bare `ParticipantView`.
+
 | Vendor | Anchors |
 |---|---|
 | Agora | `AgoraRTC.onAutoplayFailed =` (there is no default UI: without this callback blocked audio is silent) |
@@ -150,6 +154,8 @@ Run every check in every mode. In the "neither" mode (no supported video SDK fou
 **Why:** published resolution, frame rate and recording resolution drive bandwidth and, on platforms that bill by resolution, cost. Settings left at a high default or set higher than the layout displays waste both.
 
 **Pass:** the app sets camera and screen-share resolution deliberately, and the published resolution fits the layouts it uses (a 1080p camera feed into a grid of small tiles is a `NEEDS-REVIEW`). Record every explicit setting in the report; the migration plan uses them.
+
+**Clarification (Stream):** when the code sets no resolution, the published resolution comes from the call type's settings in the dashboard. That is `NEEDS-REVIEW` (name the call type and `settings.video.target_resolution`), not `FAIL`. `FAIL` is for a resolution the code sets that does not fit the layouts it renders.
 
 | Vendor | Anchors |
 |---|---|

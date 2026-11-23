@@ -2,7 +2,9 @@
 
 Read-only audit skills for coding agents (Claude Code, Cursor, Codex and others) that review apps built on video calling and streaming APIs. Published by [Stream](https://getstream.io).
 
-Each skill is a folder of markdown: a `SKILL.md` with the instructions, an `AGENTS.md` for agents that read that file instead, and reference files. There are no scripts, no packages and no CLI to install. Read a skill before you run it; that takes a few minutes and is the point.
+Each skill is a folder of markdown: a `SKILL.md` with the instructions, an `AGENTS.md` for agents that read that file instead, and reference files. The skills contain no scripts, no packages and no CLI to install. Read a skill before you run it; that takes a few minutes and is the point.
+
+One thing in this repository is not a skill: [`self-hosted/`](self-hosted/video-integration-audit/) holds an optional Python script that runs the `video-integration-audit` checks on a model you host yourself. No skill needs it, and installing a skill does not install it.
 
 ## What the skills do, and what they never do
 
@@ -66,6 +68,10 @@ or, more specifically, "What would moving this app from Vonage to Stream take?" 
 
 To see what a report looks like, [`examples/video-integration-audit/`](examples/video-integration-audit/) has a full, unedited one for a fictional Vonage app that records its calls.
 
+## Running on a model you host
+
+The skills are written for a coding agent driven by a large model. [`self-hosted/video-integration-audit/`](self-hosted/video-integration-audit/) has a Python script, standard library only, that runs the `video-integration-audit` checks on an open-weights model of about 27 billion parameters on your own machine. The script reads the checks from the skill's markdown, asks the model only for verdicts, and gives the model no tools. Its README has the command, the models it was measured with and how far their verdicts agree with a large model's.
+
 ## Install
 
 Copy one skill's folder into your agent's skills folder. Nothing else in this repository is needed.
@@ -83,6 +89,7 @@ Each skill has its own version (`metadata.version` in its `SKILL.md`), because a
 ## Contributing
 
 - Skills stay markdown only: no scripts, no network access, no dependency on a CLI or another skill.
+- Code lives only under `self-hosted/`. A script there reads a skill's markdown at run time, uses nothing beyond its language's standard library, and makes no network call except to the model server its user names.
 - Every SDK, platform or vendor API a skill names must exist in the release the skill names, verified against that release's source or published documentation. No unreleased features.
 - Observations say where they were observed (device, OS, SDK version, number of runs); rules that rest on platform documentation name the page.
 - ASCII only, one paragraph per line.

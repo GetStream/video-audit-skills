@@ -2,6 +2,20 @@
 
 Entries are per skill, newest first. Each skill is versioned on its own; see "Versions" in [`README.md`](README.md).
 
+## video-integration-audit 0.2.3 (2026-11-23)
+
+Five clarifications to checks whose text relied on what a large model already knows, or on wording that can be read two ways. They came out of running the checks on smaller open-weights models (see [`self-hosted/video-integration-audit/`](self-hosted/video-integration-audit/)), which failed apps that the same skill passed when a large model ran it. The two SDK facts were checked against `@stream-io/video-react-sdk` 1.45.1.
+
+- G3: a token request that carries no credential is a fail even when the endpoint's code is outside the repository. Needs review is for a request that carries a credential whose check cannot be seen.
+- G9: Stream's built-in `SpeakerLayout` and `PaginatedGridLayout` render the default participant UI, which shows the blocked-audio notice, so an app that uses one of them without replacing that UI passes.
+- G11: when the code sets no resolution, the published resolution is a call-type setting in the dashboard. That is needs review, not fail.
+- S9: any working device check counts, Stream's components or the app's own.
+- S13: the prebuilt `CallControls` includes the speaking-while-muted notice; a bare `ToggleAudioPublishingButton` does not.
+
+## self-hosted/video-integration-audit (2026-11-23)
+
+New, and not a skill: `audit_local.py` runs the `video-integration-audit` checks on an open-weights model hosted by the user. It reads the checks from the skill's markdown, makes eight model calls, gives the model no tools and verifies every cited location. Measured with Inkling 2 Mini, Qwen3.8-27B and Gemma 4 31B on a 48 GB laptop; its README has the numbers.
+
 ## stream-video-webview-audit 0.7 (2026-11-02)
 
 Checked against `@stream-io/video-react-sdk` 1.45.1 (`@stream-io/video-client` 1.64.1).
