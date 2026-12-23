@@ -2,6 +2,14 @@
 
 Entries are per skill, newest first. Each skill is versioned on its own; see "Versions" in [`README.md`](README.md).
 
+## stream-video-integration-review 0.1 (2026-12-23)
+
+New here: the detailed pre-launch review of a Stream Video app, moved from Stream's [agent-skills](https://github.com/GetStream/agent-skills) pack (its state at commit `a046a4a`, 2026-12-16). The checks are unchanged. What changed is how it runs:
+
+- It follows this repository's rules: no shell, no network, no CLI, one report file. Call-type settings come from a file the user saves, and docs pages are cited by public URL.
+- One skill holds what was spread over the pack's `stream`, `stream-react`, `stream-android`, `stream-flutter` and `stream-swift` skills. The few checks that pointed to other files of the pack now carry that text themselves.
+- SDK baselines are the ones the files were last checked against: React 1.47.x, Android 1.38.0, Flutter 1.7.2, Swift 1.57.0.
+
 ## video-integration-audit 0.2.3 (2026-11-23)
 
 Five clarifications to checks whose text relied on what a large model already knows, or on wording that can be read two ways. They came out of running the checks on smaller open-weights models (see [`self-hosted/video-integration-audit/`](self-hosted/video-integration-audit/)), which failed apps that the same skill passed when a large model ran it. The two SDK facts were checked against `@stream-io/video-react-sdk` 1.45.1.

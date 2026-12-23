@@ -23,6 +23,7 @@ Each `SKILL.md` declares its `allowed-tools` for Claude Code. Not every agent ho
 | Skill | What it audits | Writes |
 |---|---|---|
 | [`stream-video-webview-audit`](skills/stream-video-webview-audit/) | A native iOS or Android app that runs Stream's React video SDK inside a WebView (WKWebView, Android WebView, Capacitor, a React Native WebView, an in-app browser) | Nothing; the report is in the agent's reply |
+| [`stream-video-integration-review`](skills/stream-video-integration-review/) | An app that already uses Stream Video, before launch or a large event: livestreams and audio rooms, two-person and ringing calls, on React, Android, Flutter and iOS | One file: `stream-video-integration-review.md` at the reviewed root, or a path you name |
 | [`video-integration-audit`](skills/video-integration-audit/) | An app's video calling, meeting or livestreaming integration: detects Vonage Video, Agora or Stream Video, and recognises Twilio Video, Zoom Video SDK, 100ms, Daily and LiveKit | One file: `video-integration-audit.md` at the audited root, or a path you name |
 
 ### stream-video-webview-audit
@@ -36,6 +37,29 @@ Ask your agent, in the repository you want audited:
 > Audit the WebView video integration in this repository.
 
 If the iOS app, the Android app and the web page live in separate repositories, run it in each, or open all of them in one workspace. If the web page is not in the repository, tell the agent which `@stream-io/video-react-sdk` version it runs.
+
+### stream-video-integration-review
+
+The detailed review for apps built on Stream Video. It traces a session through your code and checks it against what goes wrong at launch: for a livestream, the requests each viewer makes when the audience arrives, who can create, join or publish, how the host recovers from a crash or a lost network, call-type limits, chat at scale, and an event readiness list for what code can't show; for two-person calls, access and personal data, the ringing setup, and what happens when one side hangs up. Findings are grouped into Fix now, Fix before scaling, Worth doing, and Ask Stream, each with the file and line and the fix.
+
+| Platform | General checks | Livestream | Two-person calls |
+|---|---|---|---|
+| React, plain JavaScript | yes | yes | yes |
+| Flutter | yes | yes | generic checks only |
+| Android | yes | generic checks only | yes |
+| iOS | generic checks, plus push for ringing | generic checks only | calls that ring |
+
+Many checks depend on the call type's settings, which are usually in the Stream dashboard and not in your code. To have them checked, save the call type to a file with the [Stream CLI](https://getstream.io/cli/docs/) before you start. This is optional, you run it yourself, and the skill only reads the file:
+
+```
+getstream api GetCallType --name <call type> --jq . > stream-call-type.json
+```
+
+Ask your agent, in the repository you want reviewed:
+
+> Run the Stream Video integration review on this app, including the livestream checks. The backend is in `<path>` and our call type is saved in `stream-call-type.json`.
+
+Add what the code can't say: the date of the event, the expected peak, how the audience arrives and where it is.
 
 ### video-integration-audit
 
